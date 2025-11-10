@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Birth Weight Predictor</title>
+  <style>
+    /* --- Base Setup --- */
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 10% 20%, #74ebd5 0%, #9face6 100%);
+      overflow: hidden;
+    }
+
+    /* --- Floating Particles --- */
+    .particle {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      animation: float 6s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+      }
+      50% {
+        transform: translateY(-40px) scale(1.3);
+        opacity: 1;
+      }
+    }
+
+    /* Generate a few particles manually */
+    .particle:nth-child(1) { width: 20px; height: 20px; left: 10%; top: 15%; animation-delay: 0s; }
+    .particle:nth-child(2) { width: 12px; height: 12px; left: 80%; top: 25%; animation-delay: 1s; }
+    .particle:nth-child(3) { width: 25px; height: 25px; left: 60%; top: 75%; animation-delay: 2s; }
+    .particle:nth-child(4) { width: 10px; height: 10px; left: 40%; top: 40%; animation-delay: 3s; }
+    .particle:nth-child(5) { width: 15px; height: 15px; left: 20%; top: 80%; animation-delay: 4s; }
+
+    /* --- Container --- */
+    .container {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      border-radius: 24px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+      width: 100%;
+      max-width: 450px;
+      color: white;
+      animation: fadeSlide 1.2s ease forwards;
+      opacity: 0;
+      transform: translateY(50px);
+    }
+
+    @keyframes fadeSlide {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 1.8rem;
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: 0.5px;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+    }
+
+    /* --- Inputs --- */
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 0.3rem;
+      color: #f0f0f0;
+      opacity: 0.9;
+      transition: color 0.3s ease;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 0.9rem;
+      margin-bottom: 1.3rem;
+      border: none;
+      border-radius: 14px;
+      background: rgba(255, 0, 0, 0.25); 
+      color: #fff;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    input[type="number"]::placeholder {
+      color: #ddd;
+    }
+
+    input[type="number"]:focus {
+      background: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 0 12px rgba(79, 172, 254, 0.6);
+      transform: scale(1.03);
+    }
+
+    /* --- Button --- */
+    button {
+      width: 100%;
+      padding: 1rem;
+      border: none;
+      border-radius: 15px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      background: linear-gradient(90deg, #43cea2, #185a9d);
+      color: #fff;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      letter-spacing: 0.6px;
+    }
+
+    button::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: skewX(-25deg);
+      transition: 0.5s;
+    }
+
+    button:hover::before {
+      left: 125%;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(67, 206, 162, 0.6);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    /* --- Output Box --- */
+    .output {
+      text-align: center;
+      margin-top: 1.7rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(255, 0, 0, 0.2);
+      padding: 0.9rem; 
+      border-radius: 15px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+      animation: glow 2s infinite alternate ease-in-out;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 10px rgba(255, 255, 255, 0.3); }
+      to { box-shadow: 0 0 25px rgba(255, 255, 255, 0.6); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating particles -->
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+
+  <div class="container">
+    <h2>👶 Birth Weight Predictor</h2>
+    <form action="/predict" method="POST">
+      <label for="gestation">Gestation</label>
+      <input id="gestation" name="gestation" type="number" placeholder="Weeks of gestation" required>
+
+      <label for="parity">Parity</label>
+      <input id="parity" name="parity" type="number" placeholder="Number of pregnancies" required>
+
+      <label for="age">Age</label>
+      <input id="age" name="age" type="number" placeholder="Mother's age" required>
+
+      <label for="height">Height</label>
+      <input id="height" name="height" type="number" placeholder="Height (cm)" required>
+
+      <label for="weight">Weight</label>
+      <input id="weight" name="weight" type="number" placeholder="Weight (kg)" required>
+
+      <label for="smoke">Smoke</label>
+      <input id="smoke" name="smoke" type="number" placeholder="1 for Yes, 0 for No" required>
+
+      <button type="submit">Predict Birth Weight</button>
+
+      {% if preOutput %}
+      <div class="output">Predicted Birth Weight: {{ preOutput }}</div>
+      {% endif %}
+    </form>
+  </div>
+</body>
+</html>
