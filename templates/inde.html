@@ -209,9 +209,10 @@
 
       <button type="submit">Predict Birth Weight</button>
 
-      {% if preOutput %}
+      {% if preOutput is defined %}
       <div class="output">Predicted Birth Weight: {{ preOutput }}</div>
       {% endif %}
+
     </form>
   </div>
 </body>

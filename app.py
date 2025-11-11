@@ -38,15 +38,15 @@ def get_prediction():
 
     #load machine learning model
     
-    model_path = os.path.join(os.path.dirname(__file__), "Model", "model.pkl")
-    with open(model_path,'rb') as obj:
+    with open("model.pkl",'rb') as obj:
         model = pickle.load(obj)
     prediction = model.predict(baby_df)
 
-    preOutput = round(float(prediction),2)
+    preOutput = round(float(prediction.item()),2)
+    print(preOutput)
 
     return render_template("inde.html",preOutput=preOutput)
 
 
-if __name__ == '__main__':
+if __name__ == '__main__': 
     app.run(debug=True)
